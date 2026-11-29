@@ -4,20 +4,26 @@
 import express from "express"; 
 // les accolades permettent d'exporter une fonctionnalité du fichier controller
 // sans les accolades JS recherche export default
-import {addAccompagnement} from "../controllers/addaccompagnement.controller.js";
-import {listAccompagnement} from "../controllers/listaccompagnement.controller.js";
-import {deleteAccompagnement} from "../controllers/deleteaccompagnement.controller.js";
+import {addAccompagnement} from "../controllers/accompagnement.controller.js";
+import {listAccompagnement} from "../controllers/accompagnement.controller.js";
+import {deleteAccompagnement} from "../controllers/accompagnement.controller.js";
+import {updateAccompagnement} from "../controllers/accompagnement.controller.js";
+import {validateAccompagnement} from "../middlewares/accompagnement.validation.js";
+
 //lien entre URLs et fonctions du contrôleur grâce à express.Router().
 const router = express.Router();
 //on ajoute l'action, le path (API) pour lancer la methode "addAccompagnement"
-// dans le controller
+// dans le controller ; idem pour les autres méthodes.
 // "/accompagnements" : url nom que je choisis qui doit être identique au front End
+// pour aller dans la bonne collection de documents
 //méthode : addAccompagnement
-router.post("/accompagnements", addAccompagnement);
+router.post("/accompagnements", validateAccompagnement, addAccompagnement);
 //méthode : listAccompagnement
 router.get("/accompagnements", listAccompagnement);
 //méthode : deleteAccompagnement
 router.delete("/accompagnements/:id", deleteAccompagnement);
+//méthode : updateAccompagnement
+router.put("/accompagnements/:id", updateAccompagnement);
 
 // 1 default par fichier
 export default router;

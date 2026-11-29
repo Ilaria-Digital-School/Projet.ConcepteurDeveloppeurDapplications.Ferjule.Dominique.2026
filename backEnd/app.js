@@ -1,8 +1,9 @@
 // fichier pour la configuration de l'application
 import express from "express";
-import cors from "cors";
+//import cors from "cors";
 import userRoutes from "./routes/user.routes.js";
 import accompagnementRoutes from "./routes/accompagnements.routes.js";
+import { corsMiddleware, corsOptions } from "./cors/cors.js";
  
 const app = express();
 //express.json permet à express de comprendre les datas sous forme json envoyées dans le corps de la requetes http vers/du (le) serveur
@@ -10,9 +11,11 @@ const app = express();
 app.use(express.json());
 
 // 2. Autoriser les requêtes provenant du FE (avant les routes)
-// tout autoriser en local
-app.use(cors());
-
+// tout autoriser en local (mode dev)
+//app.use(cors()); => voir fichier cors.js créé pour plus de sécurité
+//corsOptions : voir fichier cors.js
+//app.use(cors(corsMiddleware));
+app.use(corsMiddleware);
 //Routes
 // évite de répéter dans les routes le "/api"
 // l'application va se connecter à userRoutes 

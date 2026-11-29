@@ -26,8 +26,4 @@ export async function ajouterAccompagnementAPI(accompagnementObj) {
     return reponse.data;        
     }   
 //
-// Fonction pour récupérer les accompagnements
-export async function listerAccompagnementAPI() {
-    const reponse = await axios.get(API_URL);
-    return reponse.data;
-}
+

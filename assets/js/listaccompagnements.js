@@ -51,8 +51,7 @@ async function listerAccompagnementAPI() {
   }
 };
 
-// Déclencher la fonction uniquement lors du clic sur le bouton
-boutonCharger.addEventListener('click', listerAccompagnementAPI);
+listerAccompagnementAPI();  
 
  
 
