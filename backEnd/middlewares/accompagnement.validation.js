@@ -1,30 +1,31 @@
 //Vérification datas issues de l'API avant envoi au controller et à la db
-import Joi from "Joi";
+import Joi from "joi";
 
 // méthode qui sera injectée pour validation des datas avant d'aller au controller
-export const validateAccompagnement = (req,res) => {
+export const validateAccompagnement = (req,res,next) => {
 // déclaration du schéma du model (model.js)
 const Schema = Joi.object({
 icone : Joi.string().min(3).required().messages({
-    "String.base":"l'icone doit être une chaîne de caractère",
-    "String.empty":"l'icone est obligatoire",
-    "String.min":"l'icone doit avoir au moins 3 caractères"    
+    "string.base":"l'icone doit être une chaîne de caractère",
+    "string.empty":"l'icone est obligatoire",
+    "string.min":"l'icone doit avoir au moins 3 caractères",
+    "any.required":"l'icone est obligatoire"    
 }),
 titre : Joi.string().min(5).required().messages({
-    "String.base":"le titre doit être une chaîne de caractère",
-    "String.empty":"le titre est obligatoire",
-    "String.min":"le titre doit avoir au moins 5 caractères",
+    "string.base":"le titre doit être une chaîne de caractère",
+    "string.empty":"le titre est obligatoire",
+    "string.min":"le titre doit avoir au moins 5 caractères",
     "any.required":"le titre est obligatoire"    
 }),
-sousTitre : Joi.string().min(5).required().messages({
-    "String.base":"le soustitre doit être une chaîne de caractère",
-    "String.empty":"le soustitre est obligatoire",
-    "String.min":"le soustitre doit avoir au moins 5 caractères",
+sousTitre : Joi.string().min(10).required().messages({
+    "string.base":"le soustitre doit être une chaîne de caractère",
+    "string.empty":"le soustitre est obligatoire",
+    "string.min":"le soustitre doit avoir au moins 20 caractères",
     "any.required":"le soustitre est obligatoire"    
 }),
-description : Joi.string().max(200).optional.messages({
-    "String.base":"la description doit être une chaîne de caractère",    
-    "String.max":"la description doit avoir moins de 200 caractères"       
+description : Joi.string().max(200).optional().allow("").messages({
+    "string.base":"la description doit être une chaîne de caractère",    
+    "string.max":"la description doit avoir moins de 200 caractères"       
 }),
 });
 //vérification des datas et retour des messages erreurs de tous les champs

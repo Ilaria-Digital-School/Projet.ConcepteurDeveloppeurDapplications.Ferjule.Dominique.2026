@@ -17,7 +17,7 @@ const accompagnementSchema = new mongoose.Schema({
      trim:true},
     sousTitre:{
      type :String,
-     minlength:5,
+     minlength:10,
      trim:true},
     description:{
      type :String,
