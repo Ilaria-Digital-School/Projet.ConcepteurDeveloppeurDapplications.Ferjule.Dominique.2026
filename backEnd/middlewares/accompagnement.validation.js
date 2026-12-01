@@ -1,4 +1,5 @@
 //Vérification datas issues de l'API avant envoi au controller et à la db
+//joi = bibliothèque de validation
 import Joi from "joi";
 
 // méthode qui sera injectée pour validation des datas avant d'aller au controller

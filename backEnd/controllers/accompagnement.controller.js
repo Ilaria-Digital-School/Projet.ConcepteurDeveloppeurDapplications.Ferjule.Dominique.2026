@@ -12,7 +12,7 @@ import Accompagnement from "../models/accompagnement.mode.js"
 // res = réponse retournée du BackEnd vers le FrontEnd
 // 1 export/méthode est recommandé
 //// Route pour ajouter une tâche (POST)
-export const addAccompagnement = async (req, res) => {
+export const addAccompagnement = async (req, res, next) => {
     try {
         // récupération des datas à partir de la requête
         // à partir de la constante suivante
@@ -25,13 +25,15 @@ export const addAccompagnement = async (req, res) => {
             message: "Message du Controller : Accompagnement ajouté !", accompagnement
         });
     } catch (error) {
-        res.status(500).json({
-            message: "Message du Controller : Erreur lors de l'ajout de l'accompagnement",
-            error: error.message
-        })
+        //        res.status(500).json({
+        //            message: "Message du Controller : Erreur lors de l'ajout de l'accompagnement",
+        error.message = "Erreur lors de l'ajout de l'accompagnement";
+        error.statusCode = 500;
+        next(error);
     }
 }
-export const listAccompagnement = async (req, res) => {
+//
+export const listAccompagnement = async (req, res, next) => {
     try {
         // récupération des datas de la requête
         // await : attendre jusqu'à ce que...
@@ -43,13 +45,15 @@ export const listAccompagnement = async (req, res) => {
             message: "Message du Controller : Liste des accompagnements récupérés !", accompagnements
         });
     } catch (error) {
-        res.status(500).json({
-            message: "Message du Controller : Erreur lors de la récupération des accompagnements",
-            error: error.message
-        })
+        //        res.status(500).json({
+        //            message: "Message du Controller : Erreur lors de la récupération des accompagnements",
+        error.message = "Erreur lors de la récupération des accompagnements";
+        error.statusCode = 500;
+        next(error);
     }
 }
-export const deleteAccompagnement = async (req, res) => {
+//
+export const deleteAccompagnement = async (req, res, next) => {
     try {
         // 1. On récupère l'ID envoyé dans l'URL (ex: /api/accompagnements/id)
         const { id } = req.params;
@@ -70,13 +74,16 @@ export const deleteAccompagnement = async (req, res) => {
             accompagnementSupprime
         });
     } catch (error) {
-        res.status(500).json({
-            message: "Message du Controller : Erreur lors de la suppression de l'accompagnement",
-            error: error.message
-        });
+        //        res.status(500).json({
+        //            message: "Message du Controller : Erreur lors de la suppression de l'accompagnement",
+        //            error: error.message
+        error.message = "Erreur lors de la suppression de l'accompagnement";
+        error.statusCode = 500;
+        next(error);
     }
-};
-export const updateAccompagnement = async (req, res) => {
+}
+//
+export const updateAccompagnement = async (req, res, next) => {
     try {
         // 1. On récupère l'ID envoyé dans l'URL (ex: /api/accompagnements/id)
         const { id } = req.params;
@@ -103,9 +110,35 @@ export const updateAccompagnement = async (req, res) => {
             accompagnementModifie
         });
     } catch (error) {
-        res.status(500).json({
-            message: "Message du Controller : Erreur lors de la modification de l'accompagnement",
-            error: error.message
-        });
+        //        res.status(500).json({
+        //            message: "Message du Controller : Erreur lors de la modification de l'accompagnement",
+        //            error: error.message
+        error.message = "Erreur lors de la modification de l'accompagnement";
+        error.statusCode = 500;
+        next(error);
     }
-};
+}
+// récupérer un seul accompagnement par id
+export const getAccompagnementById = async (req, res, next) => {
+    try {    
+     // On cherche le document correspondant dans MongoDB
+        const accompagnement = await Accompagnement.findById(req.params.id);
+        if(!accompagnement){
+     //   return res.status(404).json({message : "Accompagnement introuvable !"})
+       const error = new Error("Accompagnement introuvable !");
+       error.statusCode = 404;
+       throw error;   
+    }
+       // Confirmation de la récupération (code 200)
+        res.status(200).json(accompagnement);
+    } catch (error) {
+        //        res.status(500).json({
+        //            message: "Message du Controller : Erreur lors de la modification de l'accompagnement",
+        //            error: error.message
+        if(!error.message){
+error.message = "Erreur lors de la récupération de l'accompagnement par ID";
+        }            
+        next(error);
+    }
+}
+
